@@ -495,7 +495,7 @@ body {
 
       <!-- JS: write messages here. role="status" announces changes politely.
          Examples: "Game started", "Caught a ball. 3 balls in the hippo." -->
-    <p id="status" class="status" role="status">Press Start, then use the arrow keys to move the hippo. Catch as many balls as the next digit of your phone number.</p>
+    <p id="status" class="status" role="status">Press Start, then use the arrow keys to move the hippo to eat the balls. To input each digit of your phone number, eat that number of balls with the hippo. Use the next button to go to the next digit, and the delete button to subtract balls or go back a digit.</p>
 
 
   <!-- ===============================================================
@@ -721,6 +721,8 @@ const hippoMouth = document.getElementById('hippo-mouth');
 const collectedBalls = document.getElementById('collected-balls');
 const collectedBallsTemplate = document.getElementById('collected-ball-template');
 const digits = document.querySelectorAll('#phone-digits > .digit');
+let nextBtnClicked = false;
+const statusText = document.getElementById('status');
 
 
 
@@ -764,26 +766,43 @@ function numBallsCollected (){
 
 let currentDigit = 0;
 
-nextBtn.addEventListener('click', () => {
-   const thisSlot = digits[currentDigit];
+//print the number of balls collected in the digit slots. 
+function changeDigits(){
+ const thisSlot = digits[currentDigit];
+ thisSlot.querySelector('.digit__value').textContent = numBallsCollected();
+}
 
-  thisSlot.querySelector('.digit__value').textContent = numBallsCollected();
+
+//next button code. 
+nextBtn.addEventListener('click', () => {
+  const thisSlot = digits[currentDigit];
   thisSlot.classList.remove('is-active');
 
    collectedBalls.innerHTML = ' ';
-
+   nextBtnClicked = true;
      for (const ball of balls) {
     ball.eaten = false;
   }
 
      currentDigit++;
+
+    if (currentDigit === 10) {
+    gameRunning = false;
+    for (const ball of balls) {
+      ball.endGame();
+    }
+    nextBtn.disabled = true;
+    deleteBtn.disabled = true;
+    statusText.textContent = 'Phone Number Recieved!';
+    }
+
    if (currentDigit < digits.length){
     digits[currentDigit].classList.add('is-active');
    }
 
   });
 
-  
+
 
 // delete one ball from the digits and the hippo's belly when clicked. if you get to 0, go back a digit. (maybe)
   deleteBtn.addEventListener('click', () => {
@@ -842,8 +861,8 @@ class Ball {
     this.ball = ball;
     this.x = 0;
     this.y = 0;
-    this.velX = random(-2,2);
-    this.velY = random(-2,2);
+    this.velX = random(-1,1);
+    this.velY = random(-1,1);
     this.eaten = false;
 
     const areaRect = area.getBoundingClientRect();
@@ -886,10 +905,9 @@ const hippomouthrect = hippoMouth.getBoundingClientRect();
 const ballrect = this.ball.getBoundingClientRect();
 
 const inMouth = ballrect.right > hippomouthrect.left && ballrect.left < hippomouthrect.right && ballrect.bottom > hippomouthrect.top && ballrect.top < hippomouthrect.bottom ;
-
-        if (inMouth && numBallsCollected()< 9) {
-          this.eat();
-        }
+  if (inMouth && numBallsCollected()< 9) {
+    this.eat();
+    }
 }
 
 eat(){
@@ -900,7 +918,7 @@ const collectedBall = ogBall.cloneNode(true);
 collectedBalls.appendChild(collectedBall);
 
 
-
+// timer for the hippo to return to its starting position like the hippos in the game hungry hungry hippo do. Makes it harder and could be deleted if necessary. 
 setTimeout(() => {
 hippoy = 0;
 hippox = 0;   
@@ -912,6 +930,18 @@ hippox = 0;
   }, 2000);
 
 }
+
+//method for end of game celebration behavior. balls turn clear, and stop moving? i mean i think there's a bug but it kinda works cause they all disappear and i like it. 
+endGame(){
+  this.velX = 0;
+  this.velY = 0;
+  const allBalls = document.querySelectorAll('.ball');
+
+  for (const aBall of allBalls){
+    aBall.style.setProperty('--ball-color', 'var(--ball-3)');
+  }
+
+}
 }
 
 // function to make stuff actually happen on the screen if the game is running. 
@@ -920,12 +950,27 @@ const balls = [];
 function loop (){
   if (gameRunning){
     for(const ball of balls){
-
+      const thisSlot = digits[currentDigit];
       ball.update(); 
-      
-      if (!ball.eaten){
-      ball.checkIfInMouth();
+
+       if ((nextBtnClicked)&&(numBallsCollected() === 0)){
+    
+         thisSlot.querySelector('.digit__value').textContent = '0';
       }
+      
+      if (ball.eaten === false){
+      ball.checkIfInMouth();
+      
+      }
+
+      if (ball.eaten){
+        changeDigits();
+      }
+
+      if ((nextBtnClicked)&&(currentDigit > 9 )){
+        ball.endGame();
+      }
+
     }
   }
 
