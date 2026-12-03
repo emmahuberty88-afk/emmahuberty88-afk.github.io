@@ -495,7 +495,7 @@ body {
 
       <!-- JS: write messages here. role="status" announces changes politely.
          Examples: "Game started", "Caught a ball. 3 balls in the hippo." -->
-    <p id="status" class="status" role="status">Press Start, then use the arrow keys to move the hippo to eat the balls. To input each digit of your phone number, eat that number of balls with the hippo. Use the next button to go to the next digit, and the delete button to subtract balls or go back a digit.</p>
+    <p id="status" class="status" role="status">Press Start, then use the arrow keys to move the hippo to eat the balls. To input each digit of your phone number, eat that number of balls with the hippo. Use the space bar or the next button to go to the next digit, and the delete button to subtract balls and go back a digit.</p>
 
 
   <!-- ===============================================================
@@ -772,6 +772,30 @@ function changeDigits(){
  thisSlot.querySelector('.digit__value').textContent = numBallsCollected();
 }
 
+function restart(){
+  gameRunning = true;
+  nextBtn.disabled = false;
+  deleteBtn.disabled = false;
+  currentDigit = 0;
+  for (const digit of digits){
+  numBallsCollected = 0;
+  }
+  collectedBalls.innerHTML = ' ';
+}
+
+function gameEnd(){
+ gameRunning = false;
+    for (const ball of balls) {
+      ball.endGame();
+    }
+    nextBtn.disabled = true;
+    deleteBtn.disabled = true;
+    if (confirm('Phone Number Recieved!\nPlay again?')){
+      restart();
+    }
+
+}
+
 
 //next button code. 
 nextBtn.addEventListener('click', () => {
@@ -787,13 +811,7 @@ nextBtn.addEventListener('click', () => {
      currentDigit++;
 
     if (currentDigit === 10) {
-    gameRunning = false;
-    for (const ball of balls) {
-      ball.endGame();
-    }
-    nextBtn.disabled = true;
-    deleteBtn.disabled = true;
-    statusText.textContent = 'Phone Number Recieved!';
+      gameEnd();
     }
 
    if (currentDigit < digits.length){
