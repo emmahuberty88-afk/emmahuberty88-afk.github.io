@@ -781,16 +781,19 @@ function restart(){
   collectedBalls.innerHTML = ' ';
 
   for (const digit of digits){
-  digit.querySelector('.digit__value').textContent = '0'
+  digit.querySelector('.digit__value').textContent = ' '
   digit.classlist.remove('is-active');
   }
 
   digits[0].classList.add('is-active');
 
-  const allBalls = document.querySelectorAll('.ball');
-  for (const ball of allBalls){
+  for (const ball of balls){
     ball.ball.style.removeProperty('--ball-color');
     ball.eaten = false;
+    ball.x = 0;
+    ball.y = 0;
+    ball.velX = random(-1, 1);
+    ball.velY = random(-1, 1);
   }
 }
 
