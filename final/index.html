@@ -568,7 +568,8 @@ body {
         <div class="ball ball--3" style="--m-left:5.5%;--m-top:39.7%;--d-left:74.7%;--d-top:48.3%;--s:0.88"></div>
         <div class="ball ball--2" style="--m-left:41.0%;--m-top:25.0%;--d-left:54.9%;--d-top:33.2%;--s:1.19"></div>
         <div class="ball ball--6" style="--m-left:29.2%;--m-top:21.1%;--d-left:51.4%;--d-top:51.1%;--s:0.81"></div>
-        <div class="ball ball--1" style="--m-left:27.0%;--m-top:8.5%;--d-left:85.4%;--d-top:72.5%;--s:1.1"></div>
+
+        <!-- <div class="ball ball--1" style="--m-left:27.0%;--m-top:8.5%;--d-left:85.4%;--d-top:72.5%;--s:1.1"></div>
         <div class="ball ball--6" style="--m-left:73.3%;--m-top:33.5%;--d-left:63.4%;--d-top:33.7%;--s:1.1"></div>
         <div class="ball ball--3" style="--m-left:82.5%;--m-top:69.9%;--d-left:42.9%;--d-top:21.2%;--s:1.28"></div>
         <div class="ball ball--6" style="--m-left:3.0%;--m-top:19.6%;--d-left:54.0%;--d-top:75.7%;--s:0.86"></div>
@@ -582,7 +583,7 @@ body {
         <div class="ball ball--2" style="--m-left:17.6%;--m-top:59.9%;--d-left:26.0%;--d-top:16.4%;--s:0.97"></div>
         <div class="ball ball--6" style="--m-left:79.1%;--m-top:19.1%;--d-left:20.8%;--d-top:35.7%;--s:1.25"></div>
         <div class="ball ball--1" style="--m-left:17.6%;--m-top:32.1%;--d-left:54.9%;--d-top:42.0%;--s:0.98"></div>
-        <div class="ball ball--6" style="--m-left:84.4%;--m-top:54.9%;--d-left:84.5%;--d-top:38.7%;--s:0.96"></div>
+        <div class="ball ball--6" style="--m-left:84.4%;--m-top:54.9%;--d-left:84.5%;--d-top:38.7%;--s:0.96"></div> -->
       </div>
 
       <!-- Template JS can clone for each caught ball (shown inside the hippo) -->
@@ -733,6 +734,13 @@ let hippoy = 0;
 const hippospeed = 20; 
 
 let gameRunning = false;
+//make next button clickable by the space bar 
+document.addEventListener('keydown', (event) => {
+  if (event.code === 'Space') {
+    event.preventDefault(); 
+    nextBtn.click(); 
+  }
+});
 
 // hopefully this makes the arrow keys work atsmp
 function keyPressed(event) {
