@@ -776,11 +776,22 @@ function restart(){
   gameRunning = true;
   nextBtn.disabled = false;
   deleteBtn.disabled = false;
-  currentDigit = 0;
-  for (const digit of digits){
   numBallsCollected = 0;
-  }
+  currentDigit = 0; 
   collectedBalls.innerHTML = ' ';
+
+  for (const digit of digits){
+  digit.querySelector('.digit__value').textContent = '0'
+  digit.classlist.remove('is-active');
+  }
+
+  digits[0].classList.add('is-active');
+
+  const allBalls = document.querySelectorAll('.ball');
+  for (const ball of allBalls){
+    ball.ball.style.removeProperty('--ball-color');
+    ball.eaten = false;
+  }
 }
 
 function gameEnd(){
