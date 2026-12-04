@@ -736,6 +736,8 @@ let gameRunning = false;
 
 // hopefully this makes the arrow keys work atsmp
 function keyPressed(event) {
+
+
 if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
     event.preventDefault();
   }
@@ -776,13 +778,12 @@ function restart(){
   gameRunning = true;
   nextBtn.disabled = false;
   deleteBtn.disabled = false;
-  numBallsCollected = 0;
   currentDigit = 0; 
   collectedBalls.innerHTML = ' ';
 
   for (const digit of digits){
   digit.querySelector('.digit__value').textContent = ' '
-  digit.classlist.remove('is-active');
+  digit.classList.remove('is-active');
   }
 
   digits[0].classList.add('is-active');
@@ -802,6 +803,7 @@ function restart(){
   hippoy = 0;
   hippo.style.setProperty('--hippo-x', '0');
   hippo.style.setProperty('--hippo-y', '0');
+  hippo.classList.remove('is-returning');
 
   nextBtnClicked = false;
 }
@@ -829,6 +831,8 @@ nextBtn.addEventListener('click', () => {
    nextBtnClicked = true;
      for (const ball of balls) {
     ball.eaten = false;
+    ball.velX = random(-1, 1);
+    ball.velY = random(-1, 1);
   }
 
      currentDigit++;
